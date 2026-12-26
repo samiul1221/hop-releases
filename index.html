@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hop: copy here, paste there</title>
+<meta name="description" content="Share your clipboard, files and photos between your Windows, Android and Ubuntu devices. No account and no cloud: they talk to each other directly.">
+<meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme:dark)"><meta name="theme-color" content="#f5f5f6" media="(prefers-color-scheme:light)">
+<link rel="canonical" href="https://hop.synkitab.com/">
+<meta property="og:title" content="Hop: copy here, paste there"><meta property="og:url" content="https://hop.synkitab.com/">
+<meta property="og:description" content="Share your clipboard, files and photos between your own devices. No account, no cloud.">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f6,#0e0e10);--card:light-dark(#fff,#18181b);--fill:light-dark(#e7e7ea,#2a2a2f);--line:light-dark(#18181b1c,#ffffff17);--ink:light-dark(#18181b,#f4f4f5);--dim:light-dark(#5b5b64,#a0a0a9);--on:light-dark(#fff,#18181b);--live:light-dark(#059669,#34d399);--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--fill) var(--bg)}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 Inter,system-ui,sans-serif;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ink);color:var(--on)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.w{max-width:1136px;margin:auto;padding:0 24px}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+header .w{display:flex;align-items:center;height:72px;gap:24px;font-size:15px}
+header b{font-size:19px;font-weight:600;margin-right:auto}
+header a{color:var(--dim);text-decoration:none;padding:8px 0}header a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;background:var(--ink);color:var(--on);font-weight:600;font-size:16px;text-decoration:none;transition:transform .2s var(--ease),opacity .2s}
+.btn:hover{opacity:.88}.btn:active{transform:scale(.97)}.btn svg{width:19px}
+.hero{display:grid;grid-template-columns:1fr 1.08fr;gap:64px;align-items:center;padding-block:56px 104px}
+h1{font-size:clamp(46px,6.4vw,82px);line-height:1;letter-spacing:-.04em;font-weight:600;text-wrap:balance}
+.lede{font-size:19px;color:var(--dim);max-width:36ch;margin:24px 0 32px}
+.small{font-size:14px;color:var(--dim)}.hero .small{margin-top:16px}
+/* the picture from Hop's own main screen */
+.stage{position:relative;aspect-ratio:1.12;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.dev{fill:var(--bg);stroke:light-dark(#a9a9b2,#4b4b54);stroke-width:2.5}.scr{fill:var(--fill);stroke:none}
+.nm{fill:var(--ink);stroke:none;font:500 14px Inter,sans-serif;text-anchor:middle}.st{fill:var(--dim);stroke:none;font:400 12.5px Inter,sans-serif;text-anchor:middle}
+.dot,.lv{fill:var(--live);stroke:none}.link{stroke:var(--live);stroke-width:2.5}
+.clip rect{fill:var(--card);stroke:var(--line);stroke-width:1}.clip text{fill:var(--ink);stroke:none;font:500 12.5px Inter,sans-serif;text-anchor:middle}
+.ring{stroke:var(--live);opacity:0;transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+ .stone{animation:hop 6s infinite;offset-path:path("M152 306C152 206 300 300 300 196")}
+ .a{animation:on 6s infinite}.b{animation:land 6s infinite}.ring{animation:ring 6s infinite}
+}
+.stone{opacity:0}
+@keyframes hop{0%,22%{offset-distance:0;opacity:0}25%{opacity:1}44%{offset-distance:100%;opacity:1;animation-timing-function:linear}46%,100%{offset-distance:100%;opacity:0}22%{animation-timing-function:cubic-bezier(.5,0,.2,1)}}
+@keyframes on{0%,4%{opacity:0;transform:translateY(8px)}10%,92%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes land{0%,44%{opacity:0;transform:translateY(8px)}51%,92%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes ring{0%,43%{opacity:0;transform:scale(.6)}45%{opacity:.7}62%,100%{opacity:0;transform:scale(1.7)}}
+section{padding-block:0 112px;scroll-margin-top:24px}
+h2{font-size:clamp(30px,3.8vw,46px);line-height:1.08;letter-spacing:-.032em;font-weight:600;text-wrap:balance;max-width:20ch}
+.sub{color:var(--dim);max-width:58ch;margin-top:16px}
+.two{display:grid;grid-template-columns:1fr 1.6fr;gap:64px;align-items:start}
+.list{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0 24px}
+.row{display:flex;gap:18px;align-items:center;padding:18px 0}.row+.row{border-top:1px solid var(--line)}
+.row>i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--fill)}.row>i svg{width:21px}
+.row div{flex:1;min-width:0}.row h3{font-size:17px;font-weight:600}.row p{font-size:15px;color:var(--dim)}
+.row .btn{min-height:44px;padding:0 18px;font-size:15px;background:var(--fill);color:var(--ink)}
+.row.you .btn{background:var(--ink);color:var(--on)}
+#get .list{margin-top:40px}
+.foot{margin-top:18px}
+kbd{font:500 13px Inter,sans-serif;background:var(--fill);border-radius:6px;padding:2px 7px;white-space:nowrap}
+ol{padding:0;list-style:none;counter-reset:n}ol .row{align-items:flex-start}ol .row>i{font-style:normal;font-weight:600}
+details{border-top:1px solid var(--line)}details:first-child{border:0}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:16px;font-weight:600;padding:18px 0;min-height:44px}summary::-webkit-details-marker{display:none}
+summary svg{width:18px;margin-left:auto;flex:none;color:var(--dim);transition:transform .25s var(--ease)}[open] summary svg{transform:rotate(180deg)}
+details p{color:var(--dim);font-size:16px;padding:0 34px 20px 0;max-width:64ch}
+footer{border-top:1px solid var(--line);padding:32px 0 48px}footer .w{display:flex;flex-wrap:wrap;gap:8px 28px}footer span{margin-right:auto}
+@media(max-width:900px){.hero,.two{grid-template-columns:minmax(0,1fr);gap:40px}.hero{padding-block:32px 80px}section{padding-bottom:80px}}
+@media(max-width:560px){.list{padding:0 16px}#get .row{flex-wrap:wrap}#get .row .btn{width:100%}header .w{gap:18px}.hero .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w"><b>Hop</b><a href="#does">What it does</a><a href="#get">Download</a></div></header>
+<main>
+<div class="w hero">
+ <div>
+  <h1>Copy here, paste there.</h1>
+  <p class="lede">Your phone and computer share one clipboard, and files go straight from one to the other. No account, no cloud.</p>
+  <a class="btn" id="main" href="#get"><svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Download Hop</span></a>
+  <p class="small" id="alt">Free for Windows, Android and Ubuntu.</p>
+ </div>
+ <div class="stage" role="img" aria-label="Text copied on a phone appears on the laptop, ready to paste">
+  <svg viewBox="17 10 524 474">
+   <path class="link" d="M152 306C152 206 300 300 300 196"/>
+   <path d="M300 196C300 270 392 226 392 306" stroke="var(--live)" stroke-width="2.5" opacity=".45"/>
+   <rect class="dev" x="204" y="38" width="192" height="120" rx="10"/><rect class="scr" x="212" y="46" width="176" height="104" rx="4"/><path d="M186 162h228" stroke="light-dark(#a9a9b2,#4b4b54)" stroke-width="7"/>
+   <text class="nm" x="300" y="187">Laptop</text>
+   <circle class="ring" cx="300" cy="98" r="44" stroke-width="2"/>
+   <rect class="dev" x="118" y="312" width="68" height="104" rx="13"/><rect class="scr" x="124" y="318" width="56" height="92" rx="8"/>
+   <text class="nm" x="152" y="438">Phone</text><circle class="dot" cx="118" cy="453" r="3.5"/><text class="st" x="158" y="457">Connected</text>
+   <rect class="dev" x="344" y="312" width="96" height="104" rx="11"/><rect class="scr" x="350" y="318" width="84" height="92" rx="6"/>
+   <text class="nm" x="392" y="438">Tablet</text><circle class="dot" cx="358" cy="453" r="3.5"/><text class="st" x="398" y="457">Connected</text>
+   <g class="clip a"><rect x="42" y="346" width="138" height="36" rx="10"/><text x="111" y="369">See you at 7</text></g>
+   <g class="clip b"><rect x="231" y="80" width="138" height="36" rx="10"/><text x="300" y="103">See you at 7</text></g>
+   <circle class="lv stone" r="7"/>
+  </svg>
+ </div>
+</div>
+
+<section id="does"><div class="w two">
+ <div><h2>Your devices, working as one</h2><p class="sub">Link them once. After that they find each other whenever they're on the same Wi-Fi.</p></div>
+ <div class="list">
+  <div class="row"><i><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.500"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></i><div><h3>One clipboard</h3><p>Text and pictures you copy are ready to paste on the others, and your last copies are kept for you.</p></div></div>
+  <div class="row"><i><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.500h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></i><div><h3>Big files and whole folders</h3><p>As fast as your Wi-Fi allows. If the connection drops, they carry on where they stopped.</p></div></div>
+  <div class="row"><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.500"/><path d="m4 17 5-5 4 4 2.500-2.500L20 18"/><circle cx="15.500" cy="9" r="1.500"/></svg></i><div><h3>Phone photos on your computer</h3><p>See your newest ones and browse your phone's folders without sending anything first.</p></div></div>
+  <div class="row"><i><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg></i><div><h3>Your phone as a camera</h3><p>On Windows, press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>C</kbd>, take a photo on the phone, and it's pasted where you were typing.</p></div></div>
+  <div class="row"><i><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 20h2"/></svg></i><div><h3>Share with anyone by QR</h3><p>They scan a code and download in their browser. They don't need Hop, and iPhones work too.</p></div></div>
+ </div>
+</div></section>
+
+<section id="get"><div class="w">
+ <h2>Download</h2>
+ <div class="list">
+  <div class="row" data-os="windows"><i><svg viewBox="0 0 24 24"><path d="M4 6.500 11 5.500V11.500H4zM13 5.200 20 4.200V11.500H13zM4 13.500H11V18.800L4 17.800zM13 13.500H20V20L13 19z"/></svg></i><div><h3>Windows</h3><p>Windows 10 and 11. One file, nothing to install.</p></div><a class="btn" href="https://github.com/samiul1221/hop-releases/releases/latest/download/hop-windows.exe" aria-label="Download for Windows">Download</a></div>
+  <div class="row" data-os="android"><i><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 18h2"/></svg></i><div><h3>Android</h3><p>Phones and tablets. <a href="https://github.com/samiul1221/hop-releases/releases/latest/download/hop-android-older-32bit.apk">Older 32-bit version</a> if this one won't install.</p></div><a class="btn" href="https://github.com/samiul1221/hop-releases/releases/latest/download/hop-android-arm64.apk" aria-label="Download for Android">Download</a></div>
+  <div class="row" data-os="linux"><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.500"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></i><div><h3>Ubuntu</h3><p>24.04 on a regular 64-bit computer.</p></div><a class="btn" href="https://github.com/samiul1221/hop-releases/releases/latest/download/hop-linux-x86_64" aria-label="Download for Ubuntu">Download</a></div>
+ </div>
+ <p class="small foot"><a href="https://github.com/samiul1221/hop-releases/releases/latest">What's new, and fingerprints of every file</a></p>
+</div></section>
+
+<section><div class="w two">
+ <h2>Linked in a minute</h2>
+ <ol class="list">
+  <li class="row"><i>1</i><div><h3>Open Hop on both devices</h3><p>On the same Wi-Fi. They find each other.</p></div></li>
+  <li class="row"><i>2</i><div><h3>Tap Connect</h3><p>Check that both screens show the same six digits.</p></div></li>
+  <li class="row"><i>3</i><div><h3>Copy something</h3><p>Then paste it on the other one.</p></div></li>
+ </ol>
+</div></section>
+
+<section><div class="w two">
+ <h2>Good to know</h2>
+ <div class="list">
+  <details><summary>Who can see what I share?<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>Only the devices you linked. Everything between them is encrypted, and nothing is uploaded to a server. You decide for each device whether it may use your clipboard, files or camera. The one exception is sharing by QR code: that isn't encrypted, so avoid it for private files on public Wi-Fi.</p></details>
+  <details><summary>Why does Android or Windows show a warning?<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>Both are careful with apps from outside their stores. Android asks whether your browser may install apps. Windows may say it doesn't know the app yet: choose More info, then Run anyway. Only do this for files you got from this page.</p></details>
+  <details><summary>Does it work away from home?<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>Yes, with Tailscale, a free private network app, on your devices. Let Hop connect once at home with Tailscale switched on, and it finds the way by itself after that.</p></details>
+  <details><summary>How do updates work?<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>Hop tells you when there's a new version, and installs it only when you say so.</p></details>
+  <details><summary>What does it cost?<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>Nothing, for noncommercial use.</p></details>
+ </div>
+</div></section>
+</main>
+<footer class="small"><div class="w"><span>Hop, from the maker of <a href="https://synkitab.com/">SynKitab</a></span><a href="https://github.com/samiul1221/hop-releases">GitHub</a><a href="https://github.com/samiul1221/hop-releases/blob/main/LICENSE.md">Licence</a></div></footer>
+<script>
+const u=navigator.userAgent,os=/Android/.test(u)?'android':/iPhone|iPad/.test(u)?'':/Windows/.test(u)?'windows':/Linux/.test(u)?'linux':'';
+const r=os&&document.querySelector(`[data-os=${os}]`);
+if(r){r.classList.add('you');r.parentNode.prepend(r);const m=document.getElementById('main');m.href=r.querySelector('.btn').href;m.querySelector('span').textContent='Download for '+r.querySelector('h3').textContent;document.getElementById('alt').innerHTML='Free. <a href="#get">Other devices</a>'}
+</script>
+</body>
+</html>
